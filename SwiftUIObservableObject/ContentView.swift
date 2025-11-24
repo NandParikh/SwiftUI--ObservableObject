@@ -8,14 +8,16 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @ObservedObject var user : User = User()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        VStack{
+            Text("User name is : \(user.name)")
+            
+            TextField("Enter name", text: $user.name)
+        }.padding()
+        
     }
 }
 
